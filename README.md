@@ -1,5 +1,4 @@
-import pypandoc, os
-readme = r"""# DDOT CS-12 Data Scientist Take-Home Assessment
+# DDOT CS-12 Data Scientist Take-Home Assessment
 
 **Candidate:** Lokesh K. Rajaram  
 **Organization:** District Department of Transportation (DDOT), Washington, DC  
@@ -21,6 +20,20 @@ The work emphasizes reproducible processing, geographic and relational data vali
 | Python | Enrich permit application locations with roadway functional classes and determine the highest class associated with each application | Enriched CSV and exception/review outputs | 4,926 locations; 4,647 classified; 279 unresolved |
 | GIS / ArcGIS Pro | Link permits and Cityworks requests to roadway segments and summarize activity spatially | `FINAL_Roadways_Enriched` and `FINAL_Permits_Snapped_Provisional` | 23,104 roadway segments; 6,880 provisional permit matches; 651 matched Cityworks requests |
 | Tableau | Analyze FY2026 construction-permit approval duration and build an interactive dashboard | `DDOT_FY2026_Construction_Permit_Analysis.twbx` | 5,378 unique permits; mean 11.40 business days |
+
+## Workstream architecture
+
+```mermaid
+flowchart TD
+ A[Transportation data] --> B[Python permit extraction and enrichment]
+ A --> C[ArcGIS spatial matching]
+ A --> D[Permit duration analysis]
+ B --> E[Classified locations and exceptions]
+ C --> F[Roadway activity and provisional matches]
+ D --> G[Permit level Tableau dashboard]
+```
+
+The diagram summarizes the existing public methodology; source execution and publication permissions have not been independently verified.
 
 ## 1. Python — roadway functional-class enrichment
 
@@ -249,7 +262,3 @@ This assessment reinforced that public-sector data science is not just producing
 **Author:** Lokesh K. Rajaram  
 **Purpose:** Portfolio documentation of the DDOT CS-12 Data Scientist take-home assessment.  
 **Disclaimer:** This is an independent candidate project record, not an official DDOT publication or endorsement.
-"""
-path='/mnt/data/DDOT_CS12_Assessment_GitHub_README.md'
-pypandoc.convert_text(readme, 'md', format='md', outputfile=path, extra_args=['--standalone'])
-print(path, os.path.getsize(path))
