@@ -1,5 +1,4 @@
-import pypandoc, os
-readme = # DDOT CS-12 Data Scientist Take-Home Assessment
+# DDOT CS-12 Data Scientist Take-Home Assessment
 
 **Candidate:** Lokesh K. Rajaram  
 **Organization:** District Department of Transportation (DDOT), Washington, DC  
